@@ -143,11 +143,11 @@ export const TRANSLATIONS: Record<LanguageCode, {
 }> = {
   en: {
     welcome: {
-      findStyle: 'Find your perfect style',
-      aiTailored: 'powered by AI, Tailored just for you',
-      aiStylist: 'AI STYLIST',
-      browseShop: 'BROWSE & SHOP',
-      kioskSubtitle: 'STYLECUE SMART KIOSK • DIGITAL FITTING ASSISTANT',
+      findStyle: 'Curated Personal Wardrobe',
+      aiTailored: 'Bespoke tailoring, chromatic harmony & silhouette precision',
+      aiStylist: 'START CONSULTATION',
+      browseShop: 'EXPLORE COLLECTION',
+      kioskSubtitle: 'STYLECUE ATELIER • BESPOKE DIGITAL FITTING SALON',
     },
     step1: {
       title: 'Who Are You Shopping For?',

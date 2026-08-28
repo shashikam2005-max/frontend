@@ -122,9 +122,6 @@ export const BrowseCategoriesScreen: React.FC<BrowseCategoriesScreenProps> = ({
 
               {/* Text Overlay */}
               <div className="absolute bottom-4 left-4 right-4 flex flex-col">
-                <span className="text-[10px] font-extrabold tracking-widest text-amber-400 uppercase mb-1">
-                  {cat.itemCount}
-                </span>
                 <h3 className="text-xl md:text-2xl font-bold text-white leading-tight">
                   {cat.name}
                 </h3>

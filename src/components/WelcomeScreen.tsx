@@ -71,37 +71,42 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         </div>
 
         {/* Brand Name */}
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-[0.3em] font-heading text-white drop-shadow-md mb-6">
-          S T Y L E C U E
-        </h1>
+        <div className="flex flex-col items-center mb-6">
+          <span className="text-xs font-bold tracking-[0.4em] text-amber-300 uppercase mb-2">
+            Haute Couture • Precision Tailoring
+          </span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-[0.25em] font-heading text-white drop-shadow-md">
+            STYLECUE
+          </h1>
+        </div>
 
         {/* Headline & Subtitle */}
-        <div className="space-y-2 mb-10">
-          <p className="text-2xl md:text-4xl font-light tracking-wide text-white drop-shadow-md">
+        <div className="space-y-3 mb-10 max-w-xl">
+          <p className="text-2xl md:text-3xl font-light font-editorial italic tracking-wide text-white drop-shadow-md">
             {t.welcome.findStyle}
           </p>
-          <p className="text-xl md:text-2xl font-light text-white/90 drop-shadow-md">
+          <p className="text-sm md:text-base font-light text-slate-200/90 leading-relaxed">
             {t.welcome.aiTailored}
           </p>
         </div>
 
         {/* Two Grand Interactive Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-6 w-full max-w-xl justify-center">
+        <div className="flex flex-col sm:flex-row items-center gap-5 w-full max-w-xl justify-center">
           <button
             id="btn-start-ai-stylist"
             onClick={onStartAiStylist}
-            className="w-full sm:w-64 py-5 px-8 rounded-full bg-slate-900/60 hover:bg-slate-900/80 border-2 border-amber-400/80 text-white font-bold text-lg md:text-xl tracking-wider flex items-center justify-center gap-3 backdrop-blur-xl shadow-[0_8px_32px_rgba(250,204,21,0.25)] hover:shadow-[0_12px_40px_rgba(250,204,21,0.45)] hover:border-amber-300 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 cursor-pointer"
+            className="w-full sm:w-64 py-4 px-6 rounded-full gold-action-btn text-slate-950 font-extrabold text-sm md:text-base tracking-wider flex items-center justify-center gap-3 cursor-pointer"
           >
-            <Sparkles className="w-6 h-6 text-amber-300 fill-amber-300/30 animate-pulse" />
+            <Sparkles className="w-5 h-5 text-slate-950" />
             <span>{t.welcome.aiStylist}</span>
           </button>
 
           <button
             id="btn-start-browse"
             onClick={onStartBrowse}
-            className="w-full sm:w-64 py-5 px-8 rounded-full bg-slate-900/60 hover:bg-slate-900/80 border-2 border-amber-400/80 text-white font-bold text-lg md:text-xl tracking-wider flex items-center justify-center gap-3 backdrop-blur-xl shadow-[0_8px_32px_rgba(250,204,21,0.25)] hover:shadow-[0_12px_40px_rgba(250,204,21,0.45)] hover:border-amber-300 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 cursor-pointer"
+            className="w-full sm:w-64 py-4 px-6 rounded-full bg-slate-900/60 hover:bg-slate-900/80 border border-white/25 hover:border-amber-400 text-white font-bold text-sm md:text-base tracking-wider flex items-center justify-center gap-3 backdrop-blur-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
           >
-            <ShoppingBag className="w-6 h-6 text-amber-300" />
+            <ShoppingBag className="w-5 h-5 text-amber-300" />
             <span>{t.welcome.browseShop}</span>
           </button>
         </div>
