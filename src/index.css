@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .font-editorial {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom Glassmorphism styles matching prototype */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel-active {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 2px solid #E5B229;
+  box-shadow: 0 0 25px rgba(229, 178, 41, 0.25);
+}
+
+.glass-btn-pill {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-btn-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-btn-active {
+  background: #E5B229 !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  border-color: #FACC15 !important;
+  box-shadow: 0 4px 20px rgba(229, 178, 41, 0.4);
+}
+
+.gold-action-btn {
+  background: linear-gradient(180deg, #F3C445 0%, #D49B18 100%);
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: 0 4px 24px rgba(229, 178, 41, 0.35);
+  transition: all 0.2s ease;
+}
+
+.gold-action-btn:hover {
+  background: linear-gradient(180deg, #FED053 0%, #DF9E16 100%);
+  box-shadow: 0 6px 30px rgba(229, 178, 41, 0.5);
+  transform: translateY(-1px);
+}
+
+.gold-action-btn:active {
+  transform: translateY(1px);
+}
+
+/* Custom Skin Slider */
+input[type=range].skin-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, #F5D6B8 0%, #D8A97F 35%, #B27B50 65%, #4A2D19 100%);
+  height: 28px;
+  border-radius: 9999px;
+  outline: none;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+}
+
+input[type=range].skin-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 4px solid #E5B229;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4), 0 0 10px rgba(229, 178, 41, 0.6);
+  transition: transform 0.1s ease;
+}
+
+input[type=range].skin-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
