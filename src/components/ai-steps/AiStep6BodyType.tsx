@@ -56,10 +56,10 @@ export const AiStep6BodyType: React.FC<AiStep6BodyTypeProps> = ({
       className="max-w-4xl mx-auto flex flex-col items-center text-center px-4 py-6 md:py-10"
     >
       {/* Title & Subtitle */}
-      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3 drop-shadow-md">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#1A0F33] mb-3">
         {t.step6.title}
       </h2>
-      <p className="text-slate-200 text-sm md:text-base max-w-xl mb-10 font-normal">
+      <p className="text-[#554173] text-sm md:text-base max-w-xl mb-10 font-normal">
         {t.step6.subtitle}
       </p>
 
@@ -75,24 +75,24 @@ export const AiStep6BodyType: React.FC<AiStep6BodyTypeProps> = ({
               className={`p-6 rounded-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                 isSelected
                   ? 'glass-panel-active transform -translate-y-0.5'
-                  : 'glass-panel hover:bg-white/12 hover:border-white/30'
+                  : 'glass-panel hover:bg-white/95 hover:border-purple-300'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xl font-bold text-white">
+                <h3 className="text-xl font-bold text-[#1A0F33]">
                   {type.title}
                 </h3>
                 <span
                   className={`text-[10px] font-extrabold tracking-widest px-2.5 py-1 rounded-full uppercase ${
                     isSelected
                       ? 'bg-amber-400 text-slate-950 shadow-sm'
-                      : 'bg-white/15 text-slate-200'
+                      : 'bg-purple-100/80 text-[#4D386B]'
                   }`}
                 >
                   {type.badge}
                 </span>
               </div>
-              <p className="text-xs md:text-sm text-slate-300 font-light mt-1">
+              <p className="text-xs md:text-sm text-[#5C4A7A] font-light mt-1">
                 {type.desc}
               </p>
             </button>
@@ -105,7 +105,7 @@ export const AiStep6BodyType: React.FC<AiStep6BodyTypeProps> = ({
         <button
           id="btn-bodytype-back"
           onClick={onBack}
-          className="px-8 py-3.5 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3.5 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>

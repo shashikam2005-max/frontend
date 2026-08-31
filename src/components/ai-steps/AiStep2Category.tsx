@@ -40,10 +40,10 @@ export const AiStep2Category: React.FC<AiStep2CategoryProps> = ({
       className="max-w-4xl mx-auto flex flex-col items-center text-center px-4 py-6 md:py-10"
     >
       {/* Title & Subtitle */}
-      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3 drop-shadow-md">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#1A0F33] mb-3">
         {t.step2.title}
       </h2>
-      <p className="text-slate-200 text-sm md:text-base max-w-xl mb-12 font-normal">
+      <p className="text-[#554173] text-sm md:text-base max-w-xl mb-12 font-normal">
         {t.step2.subtitle}
       </p>
 
@@ -59,7 +59,7 @@ export const AiStep2Category: React.FC<AiStep2CategoryProps> = ({
               className={`py-4 px-5 rounded-full text-sm md:text-base font-semibold transition-all duration-200 cursor-pointer text-center ${
                 isSelected
                   ? 'glass-btn-active transform scale-105'
-                  : 'glass-btn-pill text-white/90'
+                  : 'glass-btn-pill text-[#2E184D]'
               }`}
             >
               {pill.label}
@@ -73,7 +73,7 @@ export const AiStep2Category: React.FC<AiStep2CategoryProps> = ({
         <button
           id="btn-category-back"
           onClick={onBack}
-          className="px-8 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>
@@ -81,7 +81,7 @@ export const AiStep2Category: React.FC<AiStep2CategoryProps> = ({
           id="btn-category-continue"
           onClick={onContinue}
           disabled={selectedCategories.length === 0}
-          className="gold-action-btn px-10 py-3 rounded-full text-sm font-bold flex items-center gap-2 cursor-pointer shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          className="gold-action-btn px-10 py-3 rounded-full text-sm font-bold flex items-center gap-2 cursor-pointer shadow-lg disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span>{t.common.continue}</span>
           <ArrowRight className="w-4 h-4" />

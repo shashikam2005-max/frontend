@@ -35,20 +35,20 @@ export const BrowseCategoriesScreen: React.FC<BrowseCategoriesScreenProps> = ({
     >
       {/* Search Bar matching prototype */}
       <div className="w-full max-w-4xl mx-auto mb-6">
-        <div className="flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-xl shadow-lg focus-within:border-amber-400">
-          <Search className="w-5 h-5 text-slate-300" />
+        <div className="flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/80 border border-purple-200/80 backdrop-blur-xl shadow-md focus-within:border-amber-400">
+          <Search className="w-5 h-5 text-[#63507E]" />
           <input
             id="input-search-clothes"
             type="text"
             placeholder={t.categories.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-transparent text-white placeholder:text-slate-300 text-sm md:text-base outline-none"
+            className="w-full bg-transparent text-[#1A0F33] placeholder:text-[#8878A3] text-sm md:text-base outline-none"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="text-xs text-slate-300 hover:text-white"
+              className="text-xs text-[#63507E] hover:text-[#1A0F33] cursor-pointer"
             >
               Clear
             </button>
@@ -72,8 +72,8 @@ export const BrowseCategoriesScreen: React.FC<BrowseCategoriesScreenProps> = ({
               onClick={() => setActiveGender(pill.id as any)}
               className={`px-7 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? 'glass-btn-active transform scale-105'
-                  : 'glass-btn-pill text-white/80'
+                  ? 'glass-btn-active transform scale-105 shadow-md'
+                  : 'glass-btn-pill text-[#2E184D]'
               }`}
             >
               {pill.label}
@@ -85,18 +85,18 @@ export const BrowseCategoriesScreen: React.FC<BrowseCategoriesScreenProps> = ({
       {/* Section Heading */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl md:text-4xl font-light text-white tracking-tight drop-shadow-md">
+          <h2 className="text-2xl md:text-4xl font-light text-[#1A0F33] tracking-tight">
             {t.categories.exploreTitle}
           </h2>
-          <p className="text-xs md:text-sm text-slate-300 font-light mt-1">
+          <p className="text-xs md:text-sm text-[#5C4A7A] font-light mt-1">
             Viewing {activeGender === 'all' ? 'All Collections' : `${activeGender.toUpperCase()}'s Collection`}
           </p>
         </div>
         <button
           onClick={onOpenAiStylist}
-          className="hidden sm:flex items-center gap-2 text-xs font-bold text-amber-300 hover:text-amber-200 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full border border-amber-400/40 backdrop-blur-md cursor-pointer transition-all"
+          className="hidden sm:flex items-center gap-2 text-xs font-bold text-amber-700 hover:text-amber-800 bg-white/80 hover:bg-white px-4 py-2 rounded-full border border-amber-400/50 backdrop-blur-md cursor-pointer transition-all shadow-xs"
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
           <span>Switch to AI Stylist</span>
         </button>
       </div>
@@ -108,21 +108,21 @@ export const BrowseCategoriesScreen: React.FC<BrowseCategoriesScreenProps> = ({
             key={cat.id}
             id={`card-category-${cat.id}`}
             onClick={() => onSelectCategory(cat.id, activeGender)}
-            className="group relative rounded-3xl overflow-hidden glass-panel p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 cursor-pointer shadow-xl"
+            className="group relative rounded-3xl overflow-hidden glass-panel p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-amber-400 cursor-pointer shadow-lg"
           >
             {/* Background Image Container */}
-            <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden relative bg-slate-900">
+            <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden relative bg-purple-50">
               <img
                 src={cat.image}
                 alt={cat.name}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
 
               {/* Text Overlay */}
               <div className="absolute bottom-4 left-4 right-4 flex flex-col">
-                <h3 className="text-xl md:text-2xl font-bold text-white leading-tight">
+                <h3 className="text-xl md:text-2xl font-bold text-white leading-tight drop-shadow-sm">
                   {cat.name}
                 </h3>
               </div>

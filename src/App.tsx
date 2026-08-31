@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   AppView,
-  BackgroundTheme,
   CartItem,
   ClothingItem,
   ClothingSize,
@@ -54,34 +53,8 @@ export default function App() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('shirts_blouses');
   const [selectedCatalogGender, setSelectedCatalogGender] = useState<'all' | GenderTarget>('women');
 
-  // Background Atmosphere Theme
-  const [bgTheme, setBgTheme] = useState<BackgroundTheme>('clouds');
-
   // Language selection
   const [language, setLanguage] = useState<LanguageCode>('en');
-
-  // Sync contextual background theme with views to match prototype mockups
-  useEffect(() => {
-    if (currentView === 'welcome' || currentView === 'ai_match_results' || currentView === 'order_confirmed') {
-      setBgTheme('clouds');
-    } else if (
-      currentView === 'ai_gender' ||
-      currentView === 'ai_category' ||
-      currentView === 'ai_occasion' ||
-      currentView === 'ai_skintone'
-    ) {
-      setBgTheme('purple_gradient');
-    } else if (
-      currentView === 'ai_fit' ||
-      currentView === 'ai_bodytype' ||
-      currentView === 'browse_categories' ||
-      currentView === 'browse_catalog' ||
-      currentView === 'browse_product_detail' ||
-      currentView === 'cart_review'
-    ) {
-      setBgTheme('winter_lake');
-    }
-  }, [currentView]);
 
   // --- Cart Actions ---
   const handleAddToCart = (product: ClothingItem, selectedSize: ClothingSize) => {
@@ -147,14 +120,12 @@ export default function App() {
   };
 
   return (
-    <BackgroundContainer theme={bgTheme}>
+    <BackgroundContainer>
       {/* Top Universal Navbar & Step Indicator */}
       <HeaderNavbar
         currentView={currentView}
         onNavigate={(view) => setCurrentView(view)}
         cartCount={cart.reduce((acc, i) => acc + i.quantity, 0)}
-        bgTheme={bgTheme}
-        onThemeChange={(th) => setBgTheme(th)}
         language={language}
         onLanguageChange={(lang) => setLanguage(lang)}
       />

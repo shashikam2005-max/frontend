@@ -56,10 +56,10 @@ export const AiStep3Occasion: React.FC<AiStep3OccasionProps> = ({
       className="max-w-4xl mx-auto flex flex-col items-center text-center px-4 py-6 md:py-10"
     >
       {/* Title & Subtitle */}
-      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3 drop-shadow-md">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#1A0F33] mb-3">
         {t.step3.title}
       </h2>
-      <p className="text-slate-200 text-sm md:text-base max-w-xl mb-10 font-normal">
+      <p className="text-[#554173] text-sm md:text-base max-w-xl mb-10 font-normal">
         {t.step3.subtitle}
       </p>
 
@@ -75,15 +75,15 @@ export const AiStep3Occasion: React.FC<AiStep3OccasionProps> = ({
               className={`flex items-center gap-5 p-5 rounded-2xl transition-all duration-300 cursor-pointer ${
                 isSelected
                   ? 'glass-panel-active transform -translate-y-0.5'
-                  : 'glass-panel hover:bg-white/12 hover:border-white/30'
+                  : 'glass-panel hover:bg-white/95 hover:border-purple-300'
               }`}
             >
               {/* Icon Bubble */}
               <div
                 className={`w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center transition-colors ${
                   isSelected
-                    ? 'bg-amber-400 text-slate-950 font-bold shadow-[0_0_12px_rgba(250,204,21,0.5)]'
-                    : 'bg-white/10 text-white/80 border border-white/15'
+                    ? 'bg-amber-400 text-slate-950 font-bold shadow-[0_0_12px_rgba(245,158,11,0.35)]'
+                    : 'bg-purple-100/70 text-[#3A2260] border border-purple-200'
                 }`}
               >
                 {occ.icon}
@@ -91,10 +91,10 @@ export const AiStep3Occasion: React.FC<AiStep3OccasionProps> = ({
 
               {/* Text */}
               <div className="flex flex-col">
-                <h3 className="text-lg md:text-xl font-bold text-white leading-snug">
+                <h3 className="text-lg md:text-xl font-bold text-[#1A0F33] leading-snug">
                   {occ.title}
                 </h3>
-                <p className="text-xs md:text-sm text-slate-300 font-light mt-0.5">
+                <p className="text-xs md:text-sm text-[#5C4A7A] font-light mt-0.5">
                   {occ.subtitle}
                 </p>
               </div>
@@ -108,7 +108,7 @@ export const AiStep3Occasion: React.FC<AiStep3OccasionProps> = ({
         <button
           id="btn-occasion-back"
           onClick={onBack}
-          className="px-8 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>

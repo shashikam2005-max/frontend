@@ -59,35 +59,35 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
       </motion.div>
 
       {/* Main Announcement */}
-      <h1 className="text-3xl md:text-5xl font-light text-white tracking-tight drop-shadow-md mb-3">
+      <h1 className="text-3xl md:text-5xl font-light text-[#1A0F33] tracking-tight mb-3">
         {t.orderConfirmed.title}
       </h1>
-      <p className="text-slate-200 text-sm md:text-lg font-light mb-8 max-w-lg">
+      <p className="text-[#5C4A7A] text-sm md:text-lg font-normal mb-8 max-w-lg">
         {t.orderConfirmed.subtitle}
       </p>
 
       {/* Glassmorphic Cabin Card */}
-      <div className="w-full max-w-lg rounded-3xl glass-panel p-6 md:p-8 backdrop-blur-2xl shadow-2xl border border-white/25 mb-8">
-        <span className="text-xs font-extrabold tracking-widest text-slate-300 uppercase">
+      <div className="w-full max-w-lg rounded-3xl glass-panel p-6 md:p-8 backdrop-blur-2xl shadow-xl border border-purple-200/80 mb-8">
+        <span className="text-xs font-extrabold tracking-widest text-[#5C4A7A] uppercase">
           {t.orderConfirmed.cabinCode}
         </span>
 
         {/* Big Yellow Cabin Code */}
-        <div className="text-4xl md:text-6xl font-black text-amber-400 tracking-wider my-3 drop-shadow-[0_2px_10px_rgba(250,204,21,0.4)]">
+        <div className="text-4xl md:text-6xl font-black text-amber-600 tracking-wider my-3">
           {sessionCode}
         </div>
 
         {/* Divider */}
-        <div className="w-full h-px bg-white/20 my-5" />
+        <div className="w-full h-px bg-purple-200/80 my-5" />
 
         {/* Interactive Step Timeline */}
         <div className="space-y-4 text-left px-2 md:px-6">
           {/* Step 1: Order placed */}
           <div className="flex items-center gap-4">
-            <div className="w-6 h-6 rounded-full bg-amber-400 flex items-center justify-center text-slate-950 flex-shrink-0">
+            <div className="w-6 h-6 rounded-full bg-amber-400 flex items-center justify-center text-slate-950 flex-shrink-0 shadow-xs">
               <Check className="w-4 h-4 stroke-[3]" />
             </div>
-            <span className="text-sm md:text-base font-semibold text-white">
+            <span className="text-sm md:text-base font-bold text-[#1A0F33]">
               {t.orderConfirmed.step1}
             </span>
           </div>
@@ -95,7 +95,7 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
           {/* Step 2: Staff preparing in Main Hall cabin */}
           <div className="flex items-center gap-4">
             <div
-              className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
+              className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 shadow-xs ${
                 stepProgress >= 3
                   ? 'bg-amber-400 text-slate-950'
                   : 'bg-amber-400 text-slate-950 ring-4 ring-amber-400/30 animate-pulse'
@@ -109,7 +109,7 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
             </div>
             <span
               className={`text-sm md:text-base font-semibold ${
-                stepProgress >= 2 ? 'text-amber-300' : 'text-slate-400'
+                stepProgress >= 2 ? 'text-amber-700' : 'text-[#8F7DAB]'
               }`}
             >
               {t.orderConfirmed.step2}
@@ -119,10 +119,10 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
           {/* Step 3: Ready for collection */}
           <div className="flex items-center gap-4">
             <div
-              className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
+              className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 shadow-xs ${
                 stepProgress >= 3
-                  ? 'bg-amber-400 text-slate-950 ring-4 ring-amber-400/30'
-                  : 'bg-white/10 border border-white/30 text-transparent'
+                  ? 'bg-emerald-500 text-white ring-4 ring-emerald-500/30'
+                  : 'bg-purple-100/80 border border-purple-300 text-transparent'
               }`}
             >
               {stepProgress >= 3 ? (
@@ -133,7 +133,7 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
             </div>
             <span
               className={`text-sm md:text-base ${
-                stepProgress >= 3 ? 'text-emerald-300 font-bold' : 'text-slate-400 font-light'
+                stepProgress >= 3 ? 'text-emerald-700 font-bold' : 'text-[#8F7DAB] font-normal'
               }`}
             >
               {t.orderConfirmed.step3}
@@ -146,14 +146,14 @@ export const OrderConfirmedScreen: React.FC<OrderConfirmedScreenProps> = ({
       <button
         id="btn-start-new-session"
         onClick={onStartNewSession}
-        className="gold-action-btn px-12 py-4 rounded-full text-sm md:text-base font-extrabold flex items-center gap-3 cursor-pointer shadow-2xl mb-5"
+        className="gold-action-btn px-12 py-4 rounded-full text-sm md:text-base font-extrabold flex items-center gap-3 cursor-pointer shadow-xl mb-5"
       >
         <span>{t.orderConfirmed.startNew}</span>
         <ArrowRight className="w-4 h-4" />
       </button>
 
       {/* Footer Status */}
-      <div className="text-xs md:text-sm font-extrabold tracking-widest text-amber-400 uppercase drop-shadow-sm">
+      <div className="text-xs md:text-sm font-extrabold tracking-widest text-amber-700 uppercase">
         ORDER PLACED — STAFF NOTIFIED
       </div>
     </motion.div>

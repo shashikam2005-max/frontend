@@ -128,10 +128,10 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
                       setSelectedItemId(matchingItems[0].id);
                     }
                   }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-bold tracking-wider transition-all cursor-pointer ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-bold tracking-wider transition-all cursor-pointer shadow-xs ${
                     isActive
-                      ? 'bg-slate-900/90 text-amber-300 border-2 border-amber-400 shadow-md'
-                      : 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/15'
+                      ? 'bg-[#1E1139] text-white border-2 border-amber-400 shadow-md'
+                      : 'bg-white/80 text-[#3D285C] hover:bg-white border border-purple-200/70'
                   }`}
                 >
                   <span>{tab.icon}</span>
@@ -143,9 +143,9 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
         </div>
 
         {/* Right Info: Tailored Persona */}
-        <div className="hidden lg:flex flex-col items-end text-xs text-slate-300 glass-panel px-4 py-2 rounded-xl">
-          <span className="text-amber-300 font-semibold">Matched for {preferences.skinToneLabel}</span>
-          <span>Size: {preferences.generalSize} • {preferences.bodyType.toUpperCase()} Fit</span>
+        <div className="hidden lg:flex flex-col items-end text-xs text-[#523F6E] glass-panel px-4 py-2 rounded-xl border border-purple-200/80 shadow-xs">
+          <span className="text-amber-700 font-bold">Matched for {preferences.skinToneLabel}</span>
+          <span className="font-medium">Size: {preferences.generalSize} • {preferences.bodyType.toUpperCase()} Fit</span>
         </div>
       </div>
 
@@ -162,11 +162,11 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
                 onClick={() => handleSelectThumbnail(item)}
                 className={`p-3 rounded-2xl flex flex-col items-center text-center transition-all duration-300 cursor-pointer flex-1 md:flex-initial ${
                   isSelected
-                    ? 'glass-panel-active transform scale-105'
-                    : 'glass-panel hover:bg-white/15'
+                    ? 'glass-panel-active transform scale-105 shadow-md'
+                    : 'glass-panel hover:bg-white/90'
                 }`}
               >
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden mb-2 bg-slate-800 border border-white/10">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden mb-2 bg-purple-50 border border-purple-200/70">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -174,10 +174,10 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <span className="text-xs md:text-sm font-bold text-amber-300">
+                <span className="text-xs md:text-sm font-bold text-amber-700">
                   Rs.{item.price.toLocaleString()}
                 </span>
-                <span className="text-[11px] text-slate-200 truncate max-w-[110px] hidden md:block">
+                <span className="text-[11px] text-[#4A3866] truncate max-w-[110px] hidden md:block">
                   {item.colorName}
                 </span>
               </button>
@@ -187,15 +187,15 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
 
         {/* Center Stage: Focal Large Item Card */}
         <div className="md:col-span-6 flex flex-col items-center order-1 md:order-2">
-          <div className="w-full max-w-md p-4 md:p-6 rounded-3xl bg-slate-950/60 border border-white/20 backdrop-blur-2xl shadow-2xl flex flex-col items-center relative">
+          <div className="w-full max-w-md p-4 md:p-6 rounded-3xl bg-white/90 border border-purple-200/80 backdrop-blur-2xl shadow-xl flex flex-col items-center relative">
             {/* Match score ribbon */}
-            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 text-xs font-bold flex items-center gap-1">
-              <Sparkles className="w-3 h-3" />
+            <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-extrabold flex items-center gap-1 shadow-xs">
+              <Sparkles className="w-3 h-3 text-amber-600" />
               <span>{activeItem.matchScore || 96}% Match</span>
             </div>
 
             {/* Central Garment Display Window */}
-            <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-slate-900/90 border border-white/15 relative shadow-inner mb-4 flex items-center justify-center">
+            <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-purple-50/80 border border-purple-200/80 relative shadow-inner mb-4 flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeItem.id}
@@ -212,25 +212,25 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
             </div>
 
             {/* Live Preview Indicator */}
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900/90 border border-white/20 text-xs font-bold text-amber-300 mb-3 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#1E1139] border border-[#1E1139] text-xs font-bold text-amber-300 mb-3 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
               <span>LIVE PREVIEW</span>
             </div>
 
             {/* Garment Details */}
             <div className="text-center w-full px-2">
-              <h3 className="text-lg md:text-xl font-bold text-white mb-1">
+              <h3 className="text-lg md:text-xl font-bold text-[#1A0F33] mb-1">
                 {activeItem.name}
               </h3>
-              <p className="text-xs text-slate-300 line-clamp-2 mb-2 font-light">
+              <p className="text-xs text-[#584575] line-clamp-2 mb-2 font-normal">
                 {activeItem.description}
               </p>
               <div className="flex items-center justify-center gap-3">
-                <span className="text-xl font-extrabold text-amber-400">
+                <span className="text-xl font-extrabold text-amber-600">
                   Rs.{activeItem.price.toLocaleString()}
                 </span>
                 {activeItem.originalPrice && (
-                  <span className="text-xs text-slate-400 line-through">
+                  <span className="text-xs text-[#8A79A5] line-through">
                     Rs.{activeItem.originalPrice.toLocaleString()}
                   </span>
                 )}
@@ -250,11 +250,11 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
                 onClick={() => handleSelectThumbnail(item)}
                 className={`p-3 rounded-2xl flex flex-col items-center text-center transition-all duration-300 cursor-pointer flex-1 md:flex-initial ${
                   isSelected
-                    ? 'glass-panel-active transform scale-105'
-                    : 'glass-panel hover:bg-white/15'
+                    ? 'glass-panel-active transform scale-105 shadow-md'
+                    : 'glass-panel hover:bg-white/90'
                 }`}
               >
-                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden mb-2 bg-slate-800 border border-white/10">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden mb-2 bg-purple-50 border border-purple-200/70">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -262,10 +262,10 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <span className="text-xs md:text-sm font-bold text-amber-300">
+                <span className="text-xs md:text-sm font-bold text-amber-700">
                   Rs.{item.price.toLocaleString()}
                 </span>
-                <span className="text-[11px] text-slate-200 truncate max-w-[110px] hidden md:block">
+                <span className="text-[11px] text-[#4A3866] truncate max-w-[110px] hidden md:block">
                   {item.colorName}
                 </span>
               </button>
@@ -279,7 +279,7 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
         <button
           id="btn-match-back"
           onClick={onBack}
-          className="px-8 py-3.5 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3.5 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>
@@ -287,11 +287,11 @@ export const AiMatchResultsScreen: React.FC<AiMatchResultsScreenProps> = ({
         <button
           id="btn-add-item-now"
           onClick={handleAddCurrentToCart}
-          className="px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm flex items-center gap-2 transition-all cursor-pointer"
+          className="px-6 py-3.5 rounded-full bg-white/80 hover:bg-white border border-purple-200/80 text-[#2E184D] font-bold text-sm flex items-center gap-2 transition-all cursor-pointer shadow-xs"
         >
           {addedItems[activeItem.id] ? (
             <>
-              <Check className="w-4 h-4 text-amber-300" />
+              <Check className="w-4 h-4 text-amber-600" />
               <span>{t.matchResults.addedToBag}</span>
             </>
           ) : (

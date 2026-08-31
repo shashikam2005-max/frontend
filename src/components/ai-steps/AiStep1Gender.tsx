@@ -68,10 +68,10 @@ export const AiStep1Gender: React.FC<AiStep1GenderProps> = ({
       className="max-w-4xl mx-auto flex flex-col items-center text-center px-4 py-6 md:py-10"
     >
       {/* Title & Subtitle */}
-      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3 drop-shadow-md">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#1A0F33] mb-3">
         {t.step1.title}
       </h2>
-      <p className="text-slate-200 text-sm md:text-base max-w-xl mb-10 font-normal">
+      <p className="text-[#554173] text-sm md:text-base max-w-xl mb-10 font-normal">
         {t.step1.subtitle}
       </p>
 
@@ -87,25 +87,25 @@ export const AiStep1Gender: React.FC<AiStep1GenderProps> = ({
               className={`flex flex-col items-center justify-center p-8 rounded-3xl transition-all duration-300 cursor-pointer ${
                 isSelected
                   ? 'glass-panel-active transform -translate-y-1'
-                  : 'glass-panel hover:bg-white/12 hover:border-white/30'
+                  : 'glass-panel hover:bg-white/95 hover:border-purple-300'
               }`}
             >
               {/* Icon Circle */}
               <div
                 className={`w-16 h-16 rounded-full flex items-center justify-center mb-5 transition-colors ${
                   isSelected
-                    ? 'bg-amber-400/20 text-amber-300 border border-amber-400/60 shadow-[0_0_15px_rgba(250,204,21,0.3)]'
-                    : 'bg-white/10 text-white/80 border border-white/20'
+                    ? 'bg-amber-400 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.35)]'
+                    : 'bg-purple-100/70 text-[#3A2260] border border-purple-200'
                 }`}
               >
                 {opt.icon}
               </div>
 
               {/* Title & Subtitle */}
-              <h3 className="text-2xl font-semibold text-white mb-1">
+              <h3 className="text-2xl font-semibold text-[#1A0F33] mb-1">
                 {opt.label}
               </h3>
-              <p className="text-xs text-slate-300 font-light">
+              <p className="text-xs text-[#5C4A7A] font-light">
                 {opt.sub}
               </p>
             </button>
@@ -114,7 +114,7 @@ export const AiStep1Gender: React.FC<AiStep1GenderProps> = ({
       </div>
 
       {/* Dynamic store match count */}
-      <div className="mb-10 text-xs md:text-sm font-semibold tracking-wider text-amber-300 uppercase">
+      <div className="mb-10 text-xs md:text-sm font-bold tracking-wider text-amber-600 uppercase">
         {genderCounts[selectedGender]}
       </div>
 
@@ -123,7 +123,7 @@ export const AiStep1Gender: React.FC<AiStep1GenderProps> = ({
         <button
           id="btn-gender-back"
           onClick={onBack}
-          className="px-8 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>

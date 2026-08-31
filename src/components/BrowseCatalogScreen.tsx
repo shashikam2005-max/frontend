@@ -165,22 +165,22 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
     >
       {/* Breadcrumb & Gender Selector Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 uppercase tracking-widest">
-          <button onClick={onBackToCategories} className="hover:text-amber-300 transition-colors cursor-pointer">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#5C4A7A] uppercase tracking-widest">
+          <button onClick={onBackToCategories} className="hover:text-amber-600 transition-colors cursor-pointer">
             {t.catalog.home}
           </button>
           <span>&gt;</span>
-          <button onClick={onBackToCategories} className="hover:text-amber-300 transition-colors cursor-pointer">
+          <button onClick={onBackToCategories} className="hover:text-amber-600 transition-colors cursor-pointer">
             {t.catalog.categories}
           </button>
           <span>&gt;</span>
-          <span className="text-amber-400 font-bold">
+          <span className="text-amber-700 font-bold">
             {activeGender === 'all' ? t.catalog.all.toUpperCase() : activeGender.toUpperCase()}
           </span>
         </div>
 
         {/* Gender Toggle Pills */}
-        <div className="flex items-center gap-2 bg-white/10 p-1 rounded-full border border-white/20 backdrop-blur-md">
+        <div className="flex items-center gap-2 bg-white/80 p-1 rounded-full border border-purple-200/80 backdrop-blur-md shadow-xs">
           {[
             { id: 'all', label: t.catalog.all },
             { id: 'men', label: t.catalog.men },
@@ -195,8 +195,8 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
                 onClick={() => setActiveGender(pill.id as any)}
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-amber-400 text-slate-950 font-bold shadow-md'
-                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                    ? 'bg-amber-400 text-slate-950 font-bold shadow-xs'
+                    : 'text-[#3D285C] hover:text-[#1A0F33] hover:bg-purple-50'
                 }`}
               >
                 {pill.label}
@@ -217,8 +217,8 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
               onClick={() => setActiveCategory(tab.id)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-slate-900/90 text-amber-300 border-2 border-amber-400 shadow-md'
-                  : 'bg-white/10 text-white/70 hover:bg-white/20 border border-white/15'
+                  ? 'bg-[#1E1139] text-white border-2 border-amber-400 shadow-md'
+                  : 'bg-white/80 text-[#3D285C] hover:bg-white border border-purple-200/80'
               }`}
             >
               {tab.label}
@@ -230,10 +230,10 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
       {/* Header + Filter Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-3xl md:text-5xl font-light text-white tracking-tight drop-shadow-md">
+          <h2 className="text-3xl md:text-5xl font-light text-[#1A0F33] tracking-tight">
             {title}
           </h2>
-          <p className="text-xs md:text-sm text-slate-300 font-light mt-1">
+          <p className="text-xs md:text-sm text-[#5C4A7A] font-light mt-1">
             Showing {filteredProducts.length} curated pieces for {activeGender === 'all' ? 'everyone' : activeGender}
           </p>
         </div>
@@ -255,8 +255,8 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
                 onClick={() => setActiveFilter(pill.id as any)}
                 className={`px-5 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all cursor-pointer ${
                   isSelected
-                    ? 'glass-btn-active transform scale-105'
-                    : 'glass-btn-pill text-white/80'
+                    ? 'glass-btn-active transform scale-105 shadow-md'
+                    : 'glass-btn-pill text-[#2E184D]'
                 }`}
               >
                 {pill.label}
@@ -269,11 +269,11 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
       {/* Empty State when no items match specific filters */}
       {filteredProducts.length === 0 ? (
         <div className="flex flex-col items-center justify-center p-12 my-6 glass-panel rounded-3xl text-center">
-          <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mb-4 text-amber-300">
+          <div className="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mb-4 text-amber-600">
             <Filter className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl font-light text-white mb-2">No matching items in this filter</h3>
-          <p className="text-sm text-slate-300 max-w-md mb-6">
+          <h3 className="text-2xl font-light text-[#1A0F33] mb-2">No matching items in this filter</h3>
+          <p className="text-sm text-[#5C4A7A] max-w-md mb-6">
             We couldn't find items for this specific combination of {activeGender} and style. Try resetting filters to explore more.
           </p>
           <div className="flex items-center gap-3">
@@ -282,13 +282,13 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
                 setActiveFilter('all');
                 setActiveCategory('all_categories');
               }}
-              className="px-6 py-2.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs tracking-wider cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs tracking-wider cursor-pointer shadow-md"
             >
               Show All {activeGender.toUpperCase()} Pieces
             </button>
             <button
               onClick={() => setActiveGender('all')}
-              className="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs tracking-wider cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-white/80 hover:bg-white text-[#2E184D] border border-purple-200/80 font-semibold text-xs tracking-wider cursor-pointer shadow-xs"
             >
               Show All Genders
             </button>
@@ -301,7 +301,7 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
             <div
               key={product.id}
               id={`product-card-${product.id}`}
-              className="group rounded-3xl glass-panel p-6 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 hover:border-amber-400/40 shadow-xl relative"
+              className="group rounded-3xl glass-panel p-6 flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 hover:border-amber-400 shadow-xl relative"
             >
               {/* Discount Badge */}
               {product.discountPercent && (
@@ -311,7 +311,7 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
               )}
 
               {/* Product Image Frame */}
-              <div className="w-full sm:w-44 h-52 rounded-2xl overflow-hidden bg-slate-800 flex-shrink-0">
+              <div className="w-full sm:w-44 h-52 rounded-2xl overflow-hidden bg-purple-50 flex-shrink-0 border border-purple-200/70">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -324,22 +324,22 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
               <div className="flex flex-col justify-between flex-1 h-full py-1 text-left w-full">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-bold tracking-widest text-slate-300 uppercase">
+                    <span className="text-xs font-bold tracking-widest text-[#5C4A7A] uppercase">
                       {product.brand}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-amber-300 uppercase font-semibold">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 uppercase font-bold">
                       {product.gender}
                     </span>
                   </div>
-                  <h3 className="text-xl md:text-2xl font-normal font-editorial text-white mb-2">
+                  <h3 className="text-xl md:text-2xl font-normal font-editorial text-[#1A0F33] mb-2">
                     {product.name}
                   </h3>
                   <div className="flex items-baseline gap-3 mb-4">
-                    <span className="text-2xl font-bold text-amber-400">
+                    <span className="text-2xl font-bold text-amber-600">
                       Rs.{product.price.toLocaleString()}
                     </span>
                     {product.originalPrice && (
-                      <span className="text-xs text-slate-400 line-through">
+                      <span className="text-xs text-[#8A79A5] line-through">
                         Rs.{product.originalPrice.toLocaleString()}
                       </span>
                     )}
@@ -350,7 +350,7 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
                 <button
                   id={`btn-view-${product.id}`}
                   onClick={() => onSelectProduct(product)}
-                  className="gold-action-btn w-full sm:w-max px-8 py-3 rounded-full text-xs font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                  className="gold-action-btn w-full sm:w-max px-8 py-3 rounded-full text-xs font-extrabold tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-md"
                 >
                   <span>{t.catalog.viewDetails}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -365,7 +365,7 @@ export const BrowseCatalogScreen: React.FC<BrowseCatalogScreenProps> = ({
       <div className="flex justify-start">
         <button
           onClick={onBackToCategories}
-          className="px-6 py-2.5 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-xs flex items-center gap-2 transition-all cursor-pointer"
+          className="px-6 py-2.5 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-xs flex items-center gap-2 transition-all cursor-pointer shadow-xs"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{t.catalog.allCategories}</span>

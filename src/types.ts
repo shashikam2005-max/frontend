@@ -85,6 +85,6 @@ export type AppView =
   | 'cart_review'
   | 'order_confirmed';
 
-export type BackgroundTheme = 'clouds' | 'purple_gradient' | 'winter_lake';
+export type BackgroundTheme = 'twilight_velvet' | 'twilight_dusk' | 'twilight_aurora';
 
 export type LanguageCode = 'en' | 'si' | 'ta';

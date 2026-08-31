@@ -31,17 +31,17 @@ export const AiStep4SkinTone: React.FC<AiStep4SkinToneProps> = ({
       className="max-w-4xl mx-auto flex flex-col items-center text-center px-4 py-6 md:py-10"
     >
       {/* Title & Subtitle */}
-      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3 drop-shadow-md">
+      <h2 className="text-3xl md:text-5xl font-light tracking-tight text-[#1A0F33] mb-3">
         {t.step4.title}
       </h2>
-      <p className="text-slate-200 text-sm md:text-base max-w-xl mb-12 font-normal">
+      <p className="text-[#554173] text-sm md:text-base max-w-xl mb-12 font-normal">
         {t.step4.subtitle}
       </p>
 
       {/* Slider Container */}
       <div className="w-full max-w-2xl mb-8 px-4">
         {/* 3 Tier Labels */}
-        <div className="flex justify-between text-sm md:text-base font-semibold text-white/90 mb-3 px-1">
+        <div className="flex justify-between text-sm md:text-base font-semibold text-[#3D285C] mb-3 px-1">
           <span>{t.step4.fair}</span>
           <span>{t.step4.medium}</span>
           <span>{t.step4.rich}</span>
@@ -61,29 +61,29 @@ export const AiStep4SkinTone: React.FC<AiStep4SkinToneProps> = ({
         </div>
 
         {/* Selected Label Display */}
-        <div className="mt-5 text-sm md:text-base font-extrabold tracking-widest text-amber-300 uppercase drop-shadow-sm">
+        <div className="mt-5 text-sm md:text-base font-extrabold tracking-widest text-amber-600 uppercase">
           {t.step4.selected}: {profile.label}
         </div>
       </div>
 
       {/* Stylist Tip Box */}
-      <div className="w-full max-w-2xl p-5 md:p-6 rounded-2xl glass-panel text-left flex items-start gap-4 mb-10 shadow-lg border border-white/20">
-        <div className="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-400/50 flex-shrink-0 flex items-center justify-center text-amber-300">
+      <div className="w-full max-w-2xl p-5 md:p-6 rounded-2xl glass-panel text-left flex items-start gap-4 mb-10 shadow-md border border-purple-200/80">
+        <div className="w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex-shrink-0 flex items-center justify-center text-amber-700">
           <Palette className="w-5 h-5" />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-xs md:text-sm text-slate-100 leading-relaxed">
+          <p className="text-xs md:text-sm text-[#2E184D] leading-relaxed">
             {profile.stylistTip}
           </p>
           {/* Palette Swatches */}
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-[11px] text-slate-300 uppercase tracking-wider font-semibold mr-1">
+            <span className="text-[11px] text-[#63507E] uppercase tracking-wider font-semibold mr-1">
               {t.step4.topMatches}
             </span>
             {profile.recommendedColors.map((color, idx) => (
               <span
                 key={idx}
-                className="w-5 h-5 rounded-full border border-white/40 shadow-sm"
+                className="w-5 h-5 rounded-full border border-purple-300/80 shadow-xs"
                 style={{ backgroundColor: color }}
                 title={color}
               />
@@ -97,7 +97,7 @@ export const AiStep4SkinTone: React.FC<AiStep4SkinToneProps> = ({
         <button
           id="btn-skintone-back"
           onClick={onBack}
-          className="px-8 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white font-medium text-sm transition-all cursor-pointer"
+          className="px-8 py-3 rounded-full border border-purple-300 hover:bg-white/80 text-[#2E184D] font-medium text-sm transition-all cursor-pointer shadow-xs"
         >
           {t.common.back}
         </button>
